@@ -105,6 +105,13 @@ To install it, add the following dependency to your `Package.swift` file:
 .package(url: "https://github.com/garriguv/SQLiteMigrationManager.swift.git", from: "0.8.2")
 ```
 
+To build against [SQLCipher](https://www.zetetic.net/sqlcipher/) instead of the system SQLite, enable the `SQLCipher`
+trait (needs swift-tools-version 6.1 in the consuming package):
+
+```swift
+.package(url: "https://github.com/garriguv/SQLiteMigrationManager.swift.git", from: "0.8.2", traits: ["SQLCipher"])
+```
+
 ### CocoaPods
 
 SQLiteMigrationManager.swift is available through [CocoaPods](https://cocoapods.org). To install

@@ -17,7 +17,11 @@ final class SQLiteMigrationManagerTests: XCTestCase {
 
     subject = SQLiteMigrationManager(db: db)
 
+    #if SWIFT_PACKAGE
+    testBundle = Bundle.module
+    #else
     testBundle = Bundle(for: type(of: self))
+    #endif
   }
 
   // MARK: - hasMigrationsTable
@@ -367,9 +371,11 @@ struct AddRow: Migration {
 }
 
 struct Throwing: Migration {
+  struct MigrationFailed: Error {}
+
   let version: Int64
 
   func migrateDatabase(_ db: Connection) throws {
-    throw Result.error(message: "Test error", code: 0, statement: nil)
+    throw MigrationFailed()
   }
 }
